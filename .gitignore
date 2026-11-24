@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.venv/
+.env
+
+# App data: never commit user accounts or uploaded files
+instance/
+*.db
+uploads/
+
+# Model weights and checkpoints: host these on the Hugging Face Hub instead
+*.safetensors
+*.bin
+checkpoints/
+models/
+
+# Tools and editors
+.ipynb_checkpoints/
+node_modules/
+.vscode/
+.DS_Store

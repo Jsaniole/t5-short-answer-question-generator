@@ -1,0 +1,9 @@
+flask
+flask-sqlalchemy
+transformers
+torch
+sentencepiece
+nltk
+python-docx
+PyPDF2
+python-pptx
