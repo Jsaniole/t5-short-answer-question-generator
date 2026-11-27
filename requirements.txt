@@ -1,5 +1,7 @@
 flask
 flask-sqlalchemy
+flask-mail
+fpdf2
 transformers
 torch
 sentencepiece

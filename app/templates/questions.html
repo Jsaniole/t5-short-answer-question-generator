@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Questions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Generated Questions</h1>
+        <ul id="generatedQuestions">
+            {% for question in questions %}
+                <li class="question">{{ question }}</li>
+            {% endfor %}
+        </ul>
+
+        <form id="downloadForm" method="post" action="/download_pdf" style="display:none;">
+            {% for question in questions %}
+                <input type="hidden" name="questions" value="{{ question }}">
+            {% endfor %}
+        </form>
+
+        <button id="downloadButton" onclick="downloadQuestions()">Download Questions</button>
+        <button id="emailButton" onclick="showEmailPopup()">Send Questions to Email</button>
+    </div>
+
+    <div id="popup" class="popup">
+        <p id="popup-message"></p>
+        <button onclick="closePopup()">Close</button>
+    </div>
+
+    <div id="emailPopup" class="popup">
+        <h2>Send Questions to Email</h2>
+        <form id="emailForm" method="post">
+            <input type="email" name="email" placeholder="Enter recipient email" required>
+            {% for question in questions %}
+                <input type="hidden" name="questions" value="{{ question }}">
+            {% endfor %}
+            <button type="submit">Send Email</button>
+        </form>
+        <button onclick="closeEmailPopup()">Close</button>
+    </div>
+
+    <script>
+        function downloadQuestions() {
+            document.getElementById('downloadForm').submit();
+        }
+
+        function showEmailPopup() {
+            document.getElementById('emailPopup').style.display = 'block';
+        }
+
+        function closeEmailPopup() {
+            document.getElementById('emailPopup').style.display = 'none';
+        }
+
+        function showSuccessPopup(message) {
+            var popup = document.getElementById('popup');
+            document.getElementById('popup-message').innerText = message;
+            popup.style.display = 'block';
+        }
+
+        function closePopup() {
+            document.getElementById('popup').style.display = 'none';
+        }
+
+        document.getElementById('emailForm').addEventListener('submit', function(event) {
+            event.preventDefault(); // Prevent the default form submission
+
+            var formData = new FormData(this);
+
+            fetch('/send_email', {
+                method: 'POST',
+                body: formData
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    closeEmailPopup();
+                    showSuccessPopup(data.success);
+                } else {
+                    alert('Error: ' + data.error);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+            });
+        });
+    </script>
+</body>
+</html>

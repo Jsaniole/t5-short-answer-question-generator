@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question Generator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/landing.css') }}">
+</head>
+<body>
+    <div class="background">
+        <div class="overlay">
+            <div class="content">
+                <h1>Question Generator</h1>
+                <p>Boost Learning Outcomes with AI-Powered Assessments</p>
+                <div class="buttons">
+                    <button onclick="window.location.href='/login'">Login</button>
+                    <button onclick="window.location.href='/signup'">Create New Account</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="learners-section">
+        <h2>For every learner</h2>
+        <div class="learner-categories">
+            <div class="learner-category">
+                <h3>Students</h3>
+                <p>Learn smarter. Enjoy AI-generated quizzes, flashcards, and notes tailored to your unique learning needs. Save time, boost retention, and ace your exams with ease.</p>
+                <a href="/signup">Get Started →</a>
+            </div>
+            <div class="learner-category">
+                <h3>Educators</h3>
+                <p>Elevate your teaching with AI-powered quiz, assessment, and exam generation. Save time on content creation, grading, and enhance student engagement.</p>
+                <a href="/signup">Get Started →</a>
+            </div>
+            <div class="learner-category">
+                <h3>Business</h3>
+                <p>Create assessments in no time to boost knowledge and evaluate skills. Whether it’s for delivering trainings, developing courses, or certification - we’ve got you covered.</p>
+                <a href="/signup">Get Started →</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function login() {
+            window.location.href = '/login';
+        }
+
+        function createAccount() {
+            window.location.href = '/signup';
+        }
+    </script>
+</body>
+</html>

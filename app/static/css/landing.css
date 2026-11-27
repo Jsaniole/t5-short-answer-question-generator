@@ -1,0 +1,86 @@
+body, html {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: url('new.jpg') no-repeat center center fixed;
+  background-size: cover;
+}
+
+.overlay {
+  background: rgba(0, 0, 0, 0.5);
+  width: 100%;
+  min-height: 150vh; /* Increased minimum height to make the page longer */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: #fff;
+  text-align: center;
+  padding: 20px;
+}
+
+.content {
+  margin-top: 300px; /* Adjust the margin-top to move the content lower */
+}
+
+.content h1 {
+  font-size: 4em;
+  margin: 0.2em 0;
+}
+
+.content p {
+  font-size: 1.5em;
+}
+
+.buttons {
+  margin-top: 20px;
+}
+
+.buttons button {
+  background-color: #007bff;
+  border: none;
+  color: white;
+  padding: 15px 32px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  font-size: 16px;
+  margin: 4px 2px;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.learners-section {
+  margin-top: 100px; /* Adjust the margin-top to move the learner section lower */
+}
+
+.learner-categories {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.learner-category {
+  background: rgba(255, 255, 255, 0.8);
+  color: #000;
+  border-radius: 10px;
+  margin: 20px;
+  padding: 20px;
+  width: 30%;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+}
+
+.learner-category h3 {
+  margin-top: 0;
+}
+
+.learner-category a {
+  color: #007bff;
+  text-decoration: none;
+  font-weight: bold;
+}

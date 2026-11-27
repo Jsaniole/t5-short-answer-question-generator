@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Login</h1>
+        <form method="POST" action="/login">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" placeholder="Enter your username" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" placeholder="Enter your password" required>
+            </div>
+            <button type="submit">Login</button>
+            <p>Don't have an account? <a href="/signup">Sign up here</a>.</p>
+        </form>
+    </div>
+
+    <div id="popup" class="popup">
+        <p id="popup-message"></p>
+        <button onclick="closePopup()">Close</button>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if there's an error message
+            var error = "{{ error }}";
+            if (error) {
+                showPopup(error);
+            }
+        });
+
+        function showPopup(message) {
+            var popup = document.getElementById('popup');
+            var popupMessage = document.getElementById('popup-message');
+            popupMessage.textContent = message;
+            popup.classList.add('show');
+        }
+
+        function closePopup() {
+            var popup = document.getElementById('popup');
+            popup.classList.remove('show');
+        }
+    </script>
+</body>
+</html>

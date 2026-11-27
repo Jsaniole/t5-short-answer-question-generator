@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>History</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Your File History</h1>
+        <ul id="userFiles">
+            {% for file in user_files %}
+                <li>
+                    <a href="{{ url_for('download_file', file_id=file.id) }}">{{ file.filename }}</a> - Generated on {{ file.timestamp }}
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+</body>
+</html>

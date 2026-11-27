@@ -1,13 +1,14 @@
 # Short-Answer Question Generator (T5 + Flask)
 
-A web app that turns lecture notes, or any passage of text, into short-answer quiz questions using a T5 transformer fine-tuned on the SQuAD dataset.
+Turns lecture notes, or any passage of text, into short-answer quiz questions using a T5 transformer fine-tuned on the SQuAD dataset.
 
 Built as my BSc Computer Science final year project at Covenant University (2024), supervised by Mr. Emmanuel O. Franklyn.
 
 **Model on Hugging Face:** [Jsaniole/t5-base-squad-question-generation](https://huggingface.co/Jsaniole/t5-base-squad-question-generation)
 
-<!-- Add a screenshot of the generated-questions page here -->
-![Generated questions page](docs/screenshots/generated-questions.png)
+![Generated questions page from the original 2024 web app](docs/screenshots/generated-questions-2024.png)
+
+*The generated questions page of the web app (screenshot from the 2024 report).*
 
 ## Why
 
@@ -17,15 +18,14 @@ Writing good quiz questions by hand is slow, so many lecturers give fewer tests 
 
 ```mermaid
 flowchart LR
-    A[Upload a file or paste text] --> B[Extract and clean the text]
+    A[Paste a passage] --> B[Clean the text]
     B --> C[Fine-tuned T5 model]
-    C --> D[Review the generated questions]
-    D --> E[Download as PDF or send by email]
+    C --> D[Short-answer questions]
 ```
 
 - **Model:** T5-base fine-tuned for question generation. The input is `generate question: <passage>` and the output is a question about that passage.
 - **Data:** 20,000 passage and question pairs from SQuAD v1.1. Test questions come from Wikipedia articles that never appear in training, so the model is scored on unseen text.
-- **Web app:** Flask backend with sign-up and login (hashed passwords), SQLAlchemy and SQLite for saved questions, PDF, Word and PowerPoint uploads, and export to PDF or email. The interface was designed in Figma and built with HTML, CSS and JavaScript.
+- **Web app:** Flask backend with sign-up and login (hashed passwords), SQLAlchemy and SQLite, PDF, Word and PowerPoint uploads, PDF download, email delivery with Flask-Mail, and a history page of past downloads. The interface was designed in Figma and built with HTML, CSS and JavaScript. In 2026 the app was updated to load the retrained model and keep secrets out of the code; the note at the top of `app/app.py` lists every change.
 
 ## Results
 
@@ -67,8 +67,8 @@ short-answer-question-generator/
 │   └── t5_squad_question_generation.ipynb   # data prep, fine-tuning, evaluation
 ├── app/                                     # Flask web app
 │   ├── app.py
-│   ├── templates/
-│   └── static/
+│   ├── templates/                           # landing, login, signup, upload, questions, history pages
+│   └── static/css/                          # styles and images
 ├── docs/
 │   └── screenshots/
 ├── requirements.txt
@@ -84,16 +84,19 @@ Open `notebooks/t5_squad_question_generation.ipynb` in Google Colab, choose a T4
 ### Run the web app
 
 ```bash
-git clone https://github.com/<your-username>/short-answer-question-generator.git
+git clone https://github.com/Jsaniole/short-answer-question-generator.git
 cd short-answer-question-generator
 python -m venv venv
 source venv/bin/activate              # Windows: venv\Scripts\activate
 pip install -r requirements.txt
-export SECRET_KEY="change-me"         # Windows PowerShell: $env:SECRET_KEY="change-me"
-python app/app.py
-```
+export SECRET_KEY="any-long-random-string"   # Windows PowerShell: $env:SECRET_KEY="any-long-random-string"
+cd app
+python app.py
+```     
 
-Then open http://127.0.0.1:5000 in your browser.
+Then open http://127.0.0.1:5000 in your browser and create an account. The first run downloads the model (about 900 MB) from Hugging Face.
+
+To use **Send Questions to Email**, also set `MAIL_USERNAME` (a Gmail address) and `MAIL_PASSWORD` (a Gmail [App Password](https://myaccount.google.com/apppasswords), not your normal password) before starting the app.
 
 ## Limitations and next steps
 
@@ -114,7 +117,7 @@ This repository is a cleaned-up version of the project. After submission I impro
 - SQuAD: Rajpurkar et al. (2016), *SQuAD: 100,000+ Questions for Machine Comprehension of Text*
 - T5: Raffel et al. (2020), *Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer*
 - Hugging Face Transformers, Datasets and Evaluate
-- Parts of the preprocessing were adapted from [tutorial title](link)
+
 
 ## License
 
