@@ -114,6 +114,7 @@ This repository is a cleaned-up version of the project. After submission I impro
 ## Acknowledgements
 
 - Supervisor: Mr. Emmanuel O. Franklyn, Department of Computer and Information Sciences, Covenant University
+- The stock images were gotten from Freepik, Vecteezy and respectively which were all free at the time of download
 - SQuAD: Rajpurkar et al. (2016), *SQuAD: 100,000+ Questions for Machine Comprehension of Text*
 - T5: Raffel et al. (2020), *Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer*
 - Hugging Face Transformers, Datasets and Evaluate
