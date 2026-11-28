@@ -6,10 +6,6 @@ Built as my BSc Computer Science final year project at Covenant University (2024
 
 **Model on Hugging Face:** [Jsaniole/t5-base-squad-question-generation](https://huggingface.co/Jsaniole/t5-base-squad-question-generation)
 
-![Generated questions page from the original 2024 web app](docs/screenshots/generated-questions-2024.png)
-
-*The generated questions page of the web app (screenshot from the 2024 report).*
-
 ## Why
 
 Writing good quiz questions by hand is slow, so many lecturers give fewer tests than they would like, and students end up cramming for one big exam. Most existing question generators focus on multiple-choice questions. This project focuses on **short-answer questions**, which let students answer in their own words.
