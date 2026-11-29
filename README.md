@@ -58,15 +58,13 @@ Quality on new text is mixed: questions 1, 4 and 5 are usable with light edits, 
 ## Repository structure
 
 ```
-short-answer-question-generator/
+t5-short-answer-question-generator/
 ├── notebooks/
 │   └── t5_squad_question_generation.ipynb   # data prep, fine-tuning, evaluation
 ├── app/                                     # Flask web app
 │   ├── app.py
 │   ├── templates/                           # landing, login, signup, upload, questions, history pages
 │   └── static/css/                          # styles and images
-├── docs/
-│   └── screenshots/
 ├── requirements.txt
 └── README.md
 ```
@@ -80,8 +78,8 @@ Open `notebooks/t5_squad_question_generation.ipynb` in Google Colab, choose a T4
 ### Run the web app
 
 ```bash
-git clone https://github.com/Jsaniole/short-answer-question-generator.git
-cd short-answer-question-generator
+git clone https://github.com/Jsaniole/t5-short-answer-question-generator.git
+cd t5-short-answer-question-generator
 python -m venv venv
 source venv/bin/activate              # Windows: venv\Scripts\activate
 pip install -r requirements.txt
@@ -110,7 +108,7 @@ This repository is a cleaned-up version of the project. After submission I impro
 ## Acknowledgements
 
 - Supervisor: Mr. Emmanuel O. Franklyn, Department of Computer and Information Sciences, Covenant University
-- The stock images were gotten from Freepik, and Vecteezy and  were free at the time of download
+- Images: "Light bulbs" by [dashu83] on [Magnific FKA Freepik](https://www.magnific.com/premium-photo/hanging-yellow-bulb-with-other-white-bulbs_974095.htm), "Question marks" by [sorasit sae-lim] on [Vecteezy](https://www.vecteezy.com/vector-art/13444879-question-mark-on-white-background-vector).
 - SQuAD: Rajpurkar et al. (2016), *SQuAD: 100,000+ Questions for Machine Comprehension of Text*
 - T5: Raffel et al. (2020), *Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer*
 - Hugging Face Transformers, Datasets and Evaluate
