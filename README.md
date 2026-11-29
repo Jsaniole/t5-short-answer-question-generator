@@ -6,7 +6,7 @@ Built as my BSc Computer Science final year project at Covenant University (2024
 
 **Model on Hugging Face:** [Jsaniole/t5-base-squad-question-generation](https://huggingface.co/Jsaniole/t5-base-squad-question-generation)
 
-![Generated questions page](questions.png)
+![Generated questions page](docs/screenshots/questions.png)
 
 ## Why
 
