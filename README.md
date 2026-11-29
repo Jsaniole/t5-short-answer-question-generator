@@ -69,6 +69,9 @@ t5-short-answer-question-generator/
 │   ├── app.py
 │   ├── templates/                           # landing, login, signup, upload, questions, history pages
 │   └── static/css/                          # styles and images
+├── docs/
+│   └── screenshots/
+├── LICENSE
 ├── requirements.txt
 └── README.md
 ```
@@ -112,7 +115,7 @@ This repository is a cleaned-up version of the project. After submission I impro
 ## Acknowledgements
 
 - Supervisor: Mr. Emmanuel O. Franklyn, Department of Computer and Information Sciences, Covenant University
-- Images: "Light bulbs" by [dashu83] on [Magnific FKA Freepik](https://www.magnific.com/premium-photo/hanging-yellow-bulb-with-other-white-bulbs_974095.htm), "Question marks" by [sorasit sae-lim] on [Vecteezy](https://www.vecteezy.com/vector-art/13444879-question-mark-on-white-background-vector).
+- Images: "Light bulbs" by dashu83 on [Magnific FKA Freepik](https://www.magnific.com/premium-photo/hanging-yellow-bulb-with-other-white-bulbs_974095.htm), "Question marks" by sorasit sae-lim on [Vecteezy](https://www.vecteezy.com/vector-art/13444879-question-mark-on-white-background-vector).
 - SQuAD: Rajpurkar et al. (2016), *SQuAD: 100,000+ Questions for Machine Comprehension of Text*
 - T5: Raffel et al. (2020), *Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer*
 - Hugging Face Transformers, Datasets and Evaluate
