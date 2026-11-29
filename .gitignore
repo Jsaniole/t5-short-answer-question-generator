@@ -5,12 +5,12 @@ venv/
 .venv/
 .env
 
-# App data: never commit user accounts or uploaded files
+# App data
 instance/
 *.db
 uploads/
 
-# Model weights and checkpoints: host these on the Hugging Face Hub instead
+# Model weights and checkpoints
 *.safetensors
 *.bin
 checkpoints/
