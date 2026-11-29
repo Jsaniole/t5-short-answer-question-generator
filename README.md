@@ -21,7 +21,7 @@ flowchart LR
 
 - **Model:** T5-base fine-tuned for question generation. The input is `generate question: <passage>` and the output is a question about that passage.
 - **Data:** 20,000 passage and question pairs from SQuAD v1.1. Test questions come from Wikipedia articles that never appear in training, so the model is scored on unseen text.
-- **Web app:** Flask backend with sign-up and login (hashed passwords), SQLAlchemy and SQLite, PDF, Word and PowerPoint uploads, PDF download, email delivery with Flask-Mail, and a history page of past downloads. The interface was designed in Figma and built with HTML, CSS and JavaScript. In 2026 the app was updated to load the retrained model and keep secrets out of the code; the note at the top of `app/app.py` lists every change.
+- **Web app:** Flask backend with sign-up and login (hashed passwords), SQLAlchemy and SQLite, PDF, Word and PowerPoint uploads, PDF download, email delivery with Flask-Mail, and a history page of past downloads. The interface was built with HTML, CSS and JavaScript. In 2026 the app was updated to load the retrained model and keep secrets out of the code; the note at the top of `app/app.py` lists every change.
 
 ## Results
 
